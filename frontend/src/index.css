@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Clinical neutrals — cool hospital grey */
+  --color-ink: #182228;
+  --color-ink-soft: #3a4650;
+  --color-mute: #6a7580;
+  --color-line: #d7dce0;
+  --color-line-strong: #b9c2cb;
+  --color-panel: #ffffff;
+  --color-canvas: #f5f6f8;
+  --color-canvas-deep: #eceef1;
+  --color-nardo: #7a838c;
+  --color-nardo-dark: #5a636c;
+
+  /* Medical slate — primary interaction */
+  --color-steel: #1f3d4d;
+  --color-steel-hover: #16303c;
+  --color-steel-soft: #e7eef2;
+  --color-steel-mid: #3d6172;
+  --color-focus: #2a5163;
+
+  /* Brand accent — restrained clinical crimson (was amber) */
+  --color-amber: #a84545;
+  --color-amber-soft: #f7ecec;
+  --color-amber-ink: #7c3030;
+
+  /* Status (text + cue, never color alone) */
+  --color-ok: #2a5c45;
+  --color-ok-soft: #e5f0ea;
+  --color-warn: #8a6a12;
+  --color-warn-soft: #f5efd6;
+  --color-danger: #8f2f2f;
+  --color-danger-soft: #f6e6e6;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .surface-grid {
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(to right, rgb(185 194 203 / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(185 194 203 / 0.45) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .surface-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgb(31 61 77 / 0.035) 6px,
+      rgb(31 61 77 / 0.035) 7px
+    );
+  }
+
+  .clinic-wash {
+    background:
+      linear-gradient(180deg, rgb(168 69 69 / 0.04) 0%, transparent 42%),
+      var(--color-panel);
+  }
+
+  .rule-x {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  .animate-in {
+    animation: fade-rise 280ms ease-out both;
+  }
+
+  .animate-in-delay {
+    animation: fade-rise 320ms ease-out 80ms both;
+  }
+
+  .animate-draw {
+    animation: draw-line 600ms ease-out both;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-panel);
+    padding: 0.5rem 0.65rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+  }
+
+  .field:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 1px;
+    border-color: var(--color-steel);
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 120;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
